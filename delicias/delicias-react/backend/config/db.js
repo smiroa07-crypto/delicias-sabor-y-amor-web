@@ -1,0 +1,23 @@
+
+require("dotenv").config();
+
+const mysql = require("mysql2");
+
+const db = mysql.createConnection({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "delicias",
+  port: Number(process.env.DB_PORT) || 3306
+});
+
+db.connect((error) => {
+  if (error) {
+    console.error("Error al conectar con MySQL:", error.message);
+    return;
+  }
+
+  console.log("Conexión con MySQL establecida correctamente.");
+});
+
+module.exports = db;

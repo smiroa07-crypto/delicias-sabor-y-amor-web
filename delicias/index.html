@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tortas, postres y detalles personalizados hechos con amor.">
+  <title>Delicias Sabor y Amor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <a class="logo" href="#inicio">
+      <span class="logo-icono">🧁</span>
+      <span><strong>Delicias</strong><b>Sabor y Amor <i>♥</i></b></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+    <nav id="menu">
+      <a class="activo" href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="acciones">
+      <button id="buscarBtn" aria-label="Buscar productos">⌕</button>
+      <button id="carritoBtn" aria-label="Consultar carrito">
+        🛒 <span id="contador">0</span>
+      </button>
+      <a href="https://www.instagram.com/"
+         target="_blank" rel="noreferrer" aria-label="Instagram">◎</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="portada" id="inicio">
+      <div class="portada-contenido">
+        <p class="etiqueta">HECHO CON AMOR ♥</p>
+        <h1>Tortas y postres<br>
+          <em>para cada momento</em>
+        </h1>
+        <p>
+          Creamos tortas y detalles dulces personalizados
+          para celebrar tus momentos más especiales.
+        </p>
+        <div class="botones">
+          <a href="#productos" class="boton principal">Ver productos</a>
+          <a href="#contacto" class="boton secundario">Hacer un pedido</a>
+        </div>
+      </div>
+      <div class="sello">Detalles<br>que endulzan<br>la vida ♡</div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="beneficios">
+      <article>
+        <span>♡</span>
+        <h3>Hecho con amor</h3>
+        <p>Cada pedido recibe atención especial.</p>
+      </article>
+      <article>
+        <span>❀</span>
+        <h3>Diseños únicos</h3>
+        <p>Detalles personalizados para cada ocasión.</p>
+      </article>
+      <article>
+        <span>☆</span>
+        <h3>Para celebrar</h3>
+        <p>Opciones para cumpleaños y fechas especiales.</p>
+      </article>
+      <article>
+        <span>♧</span>
+        <h3>Pedidos especiales</h3>
+        <p>Cuéntanos tu idea y conversemos sobre ella.</p>
+      </article>
+    </section>
+
+    <!-- CARRUSEL 3D DE CATEGORÍAS -->
+    <section class="categorias" id="categorias">
+      <div class="titulo-seccion">
+        <p class="etiqueta">NUESTRAS CATEGORÍAS</p>
+        <h2>Elige tu favorita</h2>
+        <p>Descubre nuestras categorías y encuentra el postre perfecto.</p>
+      </div>
+
+      <div class="carrusel-3d">
+        <button class="flecha-3d" id="anterior3D"
+                aria-label="Categoría anterior">&#10094;</button>
+
+        <div class="escenario-3d" id="escenario3D" tabindex="0"
+             aria-label="Carrusel 3D. Usa las flechas del teclado para navegar.">
+
+          <a class="tarjeta-3d" href="#productos" data-categoria="Tortas">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85"
+                 alt="Torta decorada">
+            <div class="texto-tarjeta"><span>♡</span><h3>Tortas</h3></div>
+          </a>
+
+          <a class="tarjeta-3d" href="#productos" data-categoria="Postres">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85"
+                 alt="Postres dulces">
+            <div class="texto-tarjeta"><span>♡</span><h3>Postres</h3></div>
+          </a>
+
+          <a class="tarjeta-3d" href="#productos" data-categoria="Detalles">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=85"
+                 alt="Galletas decoradas">
+            <div class="texto-tarjeta"><span>♡</span><h3>Detalles</h3></div>
+          </a>
+
+          <a class="tarjeta-3d" href="#productos" data-categoria="Postres">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85"
+                 alt="Cupcakes con crema">
+            <div class="texto-tarjeta"><span>♡</span><h3>Cupcakes</h3></div>
+          </a>
+
+          <a class="tarjeta-3d" href="#productos" data-categoria="Detalles">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=85"
+                 alt="Galletas dulces">
+            <div class="texto-tarjeta"><span>♡</span><h3>Galletas</h3></div>
+          </a>
+
+        </div>
+
+        <button class="flecha-3d" id="siguiente3D"
+                aria-label="Categoría siguiente">&#10095;</button>
+      </div>
+
+      <div class="puntos-3d" id="puntos3D"
+           aria-label="Seleccionar categoría"></div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="productos" id="productos">
+      <div class="titulo-seccion">
+        <p class="etiqueta">NUESTRAS CREACIONES</p>
+        <h2>Productos destacados</h2>
+        <p>Tortas, postres y detalles que hacen la diferencia.</p>
+      </div>
+
+      <div class="herramientas">
+        <input id="busqueda" type="search"
+               placeholder="Buscar un producto..."
+               aria-label="Buscar productos">
+        <div class="filtros">
+          <button class="filtro activo" data-filtro="Todos">Todos</button>
+          <button class="filtro" data-filtro="Tortas">Tortas</button>
+          <button class="filtro" data-filtro="Postres">Postres</button>
+          <button class="filtro" data-filtro="Detalles">Detalles</button>
+        </div>
+      </div>
+
+      <div class="productos-grid">
+        <article class="producto" data-categoria="Tortas"
+                 data-nombre="Torta de Mariposas">
+          <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=85"
+               alt="Torta decorada en tonos pastel">
+          <h3>Torta de Mariposas</h3>
+          <p class="precio">$80.000</p>
+          <button class="agregar" data-producto="Torta de Mariposas">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="producto" data-categoria="Postres"
+                 data-nombre="Cupcakes de Vainilla">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85"
+               alt="Cupcakes con crema">
+          <h3>Cupcakes de Vainilla</h3>
+          <p class="precio">$25.000</p>
+          <button class="agregar" data-producto="Cupcakes de Vainilla">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="producto destacado" data-categoria="Tortas"
+                 data-nombre="Torta Red Velvet">
+          <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=85"
+               alt="Torta de celebración">
+          <h3>Torta Red Velvet</h3>
+          <p class="precio">$85.000</p>
+          <button class="detalles" data-producto="Torta Red Velvet">
+            Ver detalles
+          </button>
+          <button class="agregar" data-producto="Torta Red Velvet">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="producto" data-categoria="Tortas"
+                 data-nombre="Torta Temática">
+          <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=85"
+               alt="Torta temática decorada">
+          <h3>Torta Temática</h3>
+          <p class="precio">$90.000</p>
+          <button class="agregar" data-producto="Torta Temática">
+            Agregar al carrito
+          </button>
+        </article>
+
+        <article class="producto" data-categoria="Detalles"
+                 data-nombre="Galletas Decoradas">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=85"
+               alt="Galletas decoradas">
+          <h3>Galletas Decoradas</h3>
+          <p class="precio">$18.000</p>
+          <button class="agregar" data-producto="Galletas Decoradas">
+            Agregar al carrito
+          </button>
+        </article>
+      </div>
+
+      <p id="sinResultados" hidden>No encontramos productos.</p>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+      <img src="https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&fit=crop&w=1100&q=85"
+           alt="Preparación artesanal de una torta">
+      <div>
+        <p class="etiqueta">NUESTRA HISTORIA</p>
+        <h2>Más que tortas,<br><em>creamos momentos</em></h2>
+        <p>
+          Detrás de cada creación hay dedicación, creatividad y el deseo
+          de acompañar tus momentos más especiales. Queremos que cada
+          detalle haga de tu celebración algo inolvidable.
+        </p>
+        <a href="#contacto" class="boton principal">Conoce más</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer id="contacto">
+    <div class="pie">
+      <a class="logo logo-pie" href="#inicio">
+        <span class="logo-icono">🧁</span>
+        <span><strong>Delicias</strong><b>Sabor y Amor <i>♥</i></b></span>
+      </a>
+
+      <div class="redes">
+        <p>Síguenos en Instagram</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">◎</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">f</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">♪</a>
+      </div>
+
+      <div class="whatsapp">
+        <p>Escríbenos por WhatsApp<br>
+          <a id="enlaceWhatsApp" href="https://wa.me/573001234567"
+             target="_blank" rel="noreferrer">+57 300 123 4567</a>
+        </p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Delicias Sabor y Amor | Hecho con amor para ti ♡
+    </div>
+  </footer>
+
+  <!-- VENTANA DE DETALLES -->
+  <dialog id="ventanaDetalles">
+    <button id="cerrarVentana" class="cerrar" aria-label="Cerrar">×</button>
+    <p class="etiqueta">UN DETALLE ESPECIAL</p>
+    <h2 id="nombreDetalle">Producto</h2>
+    <p>Consulta sabores, tamaños, disponibilidad y personalización.</p>
+    <a id="consultarProducto" class="boton principal"
+       href="https://wa.me/573001234567"
+       target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
+  </dialog>
+
+  <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

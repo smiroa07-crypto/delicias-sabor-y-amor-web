@@ -1,0 +1,16 @@
+﻿# Dependencias
+**/node_modules/
+
+# Archivos generados
+**/dist/
+**/dist-ssr/
+
+# Variables y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
+*.zip
+
