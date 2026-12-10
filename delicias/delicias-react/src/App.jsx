@@ -17,7 +17,21 @@ import Historia from "./components/Historia";
 import Footer from "./components/Footer";
 
 // ==========================================
-// 2. DATOS DE LAS CATEGORÍAS
+// 2. CONFIGURACIÓN DEL BACKEND
+// ==========================================
+
+// Desarrollo local: http://localhost:3000
+// Producción: servidor publicado en Render
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:3000"
+    : "https://delicias-sabor-y-amor-api.onrender.com")
+).replace(/\/+$/, "");
+
+// ==========================================
+// 3. DATOS DE LAS CATEGORÍAS
 // ==========================================
 
 const categorias = [
@@ -49,7 +63,7 @@ const categorias = [
 ];
 
 // ==========================================
-// 3. FORMATEAR PRECIOS
+// 4. FORMATEAR PRECIOS
 // ==========================================
 
 function formatoPrecio(precio) {
@@ -61,13 +75,13 @@ function formatoPrecio(precio) {
 }
 
 // ==========================================
-// 4. COMPONENTE PRINCIPAL
+// 5. COMPONENTE PRINCIPAL
 // ==========================================
 
 function App() {
 
   // ==========================================
-  // 4.1. ESTADOS DE REACT
+  // 5.1. ESTADOS DE REACT
   // ==========================================
 
   const [categoriaActiva, setCategoriaActiva] = useState(0);
@@ -100,7 +114,7 @@ function App() {
   const [guardandoCliente, setGuardandoCliente] = useState(false);
 
   // ==========================================
-  // 4.2. CARGAR PRODUCTOS DESDE MYSQL
+  // 5.2. CARGAR PRODUCTOS DESDE MYSQL
   // ==========================================
 
   useEffect(() => {
@@ -110,7 +124,7 @@ function App() {
         setErrorAPI("");
 
         const respuesta = await fetch(
-          "http://localhost:3000/api/productos"
+          `${API_BASE_URL}/api/productos`
         );
 
         if (!respuesta.ok) {
@@ -136,7 +150,7 @@ function App() {
   }, []);
 
   // ==========================================
-  // 4.3. NAVEGACIÓN DE CATEGORÍAS
+  // 5.3. NAVEGACIÓN DE CATEGORÍAS
   // ==========================================
 
   function cambiarCategoria(direccion) {
@@ -149,7 +163,7 @@ function App() {
   }
 
   // ==========================================
-  // 4.4. FUNCIONES DEL CARRITO
+  // 5.4. FUNCIONES DEL CARRITO
   // ==========================================
 
   function agregarAlCarrito(producto) {
@@ -192,7 +206,7 @@ function App() {
   }
 
   // ==========================================
-  // 4.5. REGISTRO DE CLIENTES
+  // 5.5. REGISTRO DE CLIENTES
   // ==========================================
 
   function actualizarDatosCliente(nuevosDatos) {
@@ -207,6 +221,7 @@ function App() {
     e.preventDefault();
 
     // Conservamos una copia de los datos antes de limpiar el formulario.
+
     const clienteARegistrar = { ...datosCliente };
 
     try {
@@ -216,7 +231,7 @@ function App() {
       setMensajeCliente("Registrando cliente...");
 
       const respuesta = await fetch(
-        "http://localhost:3000/api/clientes",
+        `${API_BASE_URL}/api/clientes`,
         {
           method: "POST",
           headers: {
@@ -240,11 +255,13 @@ function App() {
       }
 
       // Guardamos los datos registrados para utilizarlos en el pedido.
+
       setDatosClienteRegistrados(clienteARegistrar);
       setDatosRegistrados(true);
       setClienteId(resultado.id);
 
       // Limpiamos visualmente los campos del formulario.
+
       setDatosCliente({
         nombre: "",
         telefono: "",
@@ -271,7 +288,7 @@ function App() {
   }
 
   // ==========================================
-  // 4.6. CÁLCULOS DEL CARRITO
+  // 5.6. CÁLCULOS DEL CARRITO
   // ==========================================
 
   const cantidadTotal = carrito.reduce(
@@ -286,7 +303,7 @@ function App() {
   );
 
   // ==========================================
-  // 4.7. PREPARAR PEDIDO PARA WHATSAPP
+  // 5.7. PREPARAR PEDIDO PARA WHATSAPP
   // ==========================================
 
   async function pedirPorWhatsApp() {
@@ -306,7 +323,7 @@ function App() {
 
     try {
       const respuesta = await fetch(
-        "http://localhost:3000/api/pedidos",
+        `${API_BASE_URL}/api/pedidos`,
         {
           method: "POST",
           headers: {
@@ -376,23 +393,23 @@ TOTAL: ${formatoPrecio(precioTotal)}`;
   }
 
   // ==========================================
-  // 5. ESTRUCTURA VISUAL DE LA PÁGINA
+  // 6. ESTRUCTURA VISUAL DE LA PÁGINA
   // ==========================================
 
   return (
     <div className="sitio">
 
-      {/* 5.1. ENCABEZADO */}
+      {/* 6.1. ENCABEZADO */}
 
       <Header cantidadTotal={cantidadTotal} />
 
       <main>
 
-        {/* 5.2. PORTADA */}
+        {/* 6.2. PORTADA */}
 
         <Hero />
 
-        {/* 5.3. CATEGORÍAS */}
+        {/* 6.3. CATEGORÍAS */}
 
         <Categorias
           categorias={categorias}
@@ -401,11 +418,11 @@ TOTAL: ${formatoPrecio(precioTotal)}`;
           setCategoriaActiva={setCategoriaActiva}
         />
 
-        {/* 5.4. BENEFICIOS */}
+        {/* 6.4. BENEFICIOS */}
 
         <Beneficios />
 
-        {/* 5.5. CATÁLOGO DESDE MYSQL */}
+        {/* 6.5. CATÁLOGO DESDE MYSQL */}
 
         <ProductosAPI
           productos={productosAPI}
@@ -415,7 +432,7 @@ TOTAL: ${formatoPrecio(precioTotal)}`;
           agregarAlCarrito={agregarAlCarrito}
         />
 
-        {/* 5.6. CARRITO DE COMPRAS */}
+        {/* 6.6. CARRITO DE COMPRAS */}
 
         <Carrito
           carrito={carrito}
@@ -427,7 +444,7 @@ TOTAL: ${formatoPrecio(precioTotal)}`;
           pedirPorWhatsApp={pedirPorWhatsApp}
         />
 
-        {/* 5.7. FORMULARIO DEL CLIENTE */}
+        {/* 6.7. FORMULARIO DEL CLIENTE */}
 
         <FormularioCliente
           datosCliente={datosCliente}
@@ -438,13 +455,13 @@ TOTAL: ${formatoPrecio(precioTotal)}`;
           datosRegistrados={datosRegistrados}
         />
 
-        {/* 5.8. HISTORIA */}
+        {/* 6.8. HISTORIA */}
 
         <Historia />
 
       </main>
 
-      {/* 5.9. PIE DE PÁGINA */}
+      {/* 6.9. PIE DE PÁGINA */}
 
       <Footer />
 
